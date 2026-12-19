@@ -22,6 +22,14 @@ require('packer').startup(function(use)
     use 'nvim-lua/plenary.nvim'
     use 'lewis6991/gitsigns.nvim'
 
+    -- LSP + completion
+    use 'williamboman/mason.nvim'
+    use 'williamboman/mason-lspconfig.nvim'
+    use 'neovim/nvim-lspconfig'
+    use 'hrsh7th/nvim-cmp'
+    use 'hrsh7th/cmp-nvim-lsp'
+    use 'L3MON4D3/LuaSnip'
+
     use({
         "andythigpen/nvim-coverage",
         requires = "nvim-lua/plenary.nvim",
@@ -41,26 +49,10 @@ require('packer').startup(function(use)
         run = ':TSUpdate'
     }
 
-    use {
-        'VonHeikemen/lsp-zero.nvim',
-        branch = 'v3.x',
-        requires = {
-            { 'williamboman/mason.nvim' },
-            { 'williamboman/mason-lspconfig.nvim' },
-
-            -- LSP Support
-            { 'neovim/nvim-lspconfig' },
-            -- Autocompletion
-            { 'hrsh7th/nvim-cmp' },
-            { 'hrsh7th/cmp-nvim-lsp' },
-            { 'L3MON4D3/LuaSnip' },
-        }
-    }
-
     use 'nvimtools/none-ls.nvim'
 
     use {
-        'nvim-telescope/telescope.nvim', tag = '0.1.3',
+        'nvim-telescope/telescope.nvim',
         requires = { { 'nvim-lua/plenary.nvim' } }
     }
 

@@ -1,36 +1,23 @@
-local lsp = require("lsp-zero")
-lsp.preset("recommended")
+-- completion capabilities (nvim-cmp's LSP source); applied to every server
+local capabilities = require('cmp_nvim_lsp').default_capabilities()
+vim.lsp.config('*', { capabilities = capabilities })
 
-lsp.on_attach(function(client, bufnr)
-    local opts = { buffer = bufnr, remap = false }
-
-    vim.keymap.set("n", "<leader>h", function() vim.lsp.buf.hover() end, opts)
-    vim.keymap.set("n", "<leader>d", function() vim.diagnostic.open_float() end, opts)
-    vim.keymap.set("n", "<leader>n", function() vim.diagnostic.goto_next() end, opts)
-    vim.keymap.set("n", "<leader>p", function() vim.diagnostic.goto_prev() end, opts)
-    vim.keymap.set("n", "<leader>ca", function() vim.lsp.buf.code_action() end, opts)
-    vim.keymap.set("n", "<leader>rn", function() vim.lsp.buf.rename() end, opts)
-    vim.keymap.set("n", "<leader>s", function() vim.lsp.buf.signature_help() end, opts)
-    vim.keymap.set("i", "<C-s>", function() vim.lsp.buf.signature_help() end, opts)
-    vim.keymap.set("n", "<leader>r", function() require('telescope.builtin').lsp_references() end, opts)
-end)
-
-lsp.format_on_save({
-    format_opts = {
-        async = false,
-        timeout_ms = 10000,
-    },
-    servers = {
-        ['null-ls'] = { 'python', 'typescript', 'lua' },
-    }
+vim.api.nvim_create_autocmd('LspAttach', {
+    callback = function(args)
+        local opts = { buffer = args.buf, remap = false }
+        vim.keymap.set('n', '<leader>h', function() vim.lsp.buf.hover() end, opts)
+        vim.keymap.set('n', '<leader>d', function() vim.diagnostic.open_float() end, opts)
+        vim.keymap.set('n', '<leader>n', function() vim.diagnostic.goto_next() end, opts)
+        vim.keymap.set('n', '<leader>p', function() vim.diagnostic.goto_prev() end, opts)
+        vim.keymap.set('n', '<leader>ca', function() vim.lsp.buf.code_action() end, opts)
+        vim.keymap.set('n', '<leader>rn', function() vim.lsp.buf.rename() end, opts)
+        vim.keymap.set('n', '<leader>s', function() vim.lsp.buf.signature_help() end, opts)
+        vim.keymap.set('i', '<C-s>', function() vim.lsp.buf.signature_help() end, opts)
+        vim.keymap.set('n', '<leader>r', function() require('telescope.builtin').lsp_references() end, opts)
+    end,
 })
 
-lsp.setup()
-
-vim.diagnostic.config({
-    virtual_text = true
-})
-
+vim.diagnostic.config({ virtual_text = true })
 
 require('mason').setup({})
 require('mason-lspconfig').setup({
@@ -47,15 +34,25 @@ require('mason-lspconfig').setup({
         "lua_ls",
         "elmls",
     },
-    handlers = {
-        lsp.default_setup,
-    },
 })
 
+-- configs come from nvim-lspconfig; enable the servers we use
 vim.lsp.config('ansiblels', {
     filetypes = { "yaml", }
 })
-vim.lsp.enable('ansiblels')
+vim.lsp.enable({
+    "rust_analyzer",
+    "ts_ls",
+    "bashls",
+    "clangd",
+    "cssls",
+    "ansiblels",
+    "dockerls",
+    "docker_compose_language_service",
+    "pyright",
+    "lua_ls",
+    "elmls",
+})
 
 local null_ls = require("null-ls")
 null_ls.setup({

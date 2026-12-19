@@ -25,7 +25,7 @@ o.path:append('**') -- search into subfolders
 o.cursorline = true
 o.wildmenu = true -- show all matches at once
 o.scrolloff = 8 -- 8 line margin for scrolling
-o.colorcolumn = {81, 101} -- column indicators
+o.colorcolumn = '81,101' -- column indicators
 o.relativenumber = true
 o.number = true
 
