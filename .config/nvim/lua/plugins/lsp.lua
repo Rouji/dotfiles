@@ -52,22 +52,9 @@ return {
 
             vim.diagnostic.config({ virtual_text = true })
 
-            -- configs come from nvim-lspconfig; enable the servers we use
+            -- servers are installed and enabled automatically by mason-lspconfig
             vim.lsp.config('ansiblels', {
                 filetypes = { 'yaml' },
-            })
-            vim.lsp.enable({
-                'rust_analyzer',
-                'ts_ls',
-                'bashls',
-                'clangd',
-                'cssls',
-                'ansiblels',
-                'dockerls',
-                'docker_compose_language_service',
-                'pyright',
-                'lua_ls',
-                'elmls',
             })
 
             vim.cmd([[autocmd BufWritePre * lua vim.lsp.buf.format()]])
