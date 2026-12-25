@@ -1,0 +1,15 @@
+[Unit]
+Description=llama.cpp FIM code-completion server (Qwen2.5-Coder-3B)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/home/andi/.config/llama/hf.env
+Environment=http_proxy= https_proxy= HTTP_PROXY= HTTPS_PROXY= ALL_PROXY= all_proxy=
+ExecStart=/home/andi/.local/opt/llama.cpp/build/bin/llama-server --hf-repo bartowski/Qwen2.5-Coder-3B-GGUF --hf-file Qwen2.5-Coder-3B-Q4_K_M.gguf --alias qwen2.5-coder-3b -c 8192 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --cache-reuse 256 --ubatch-size 512 --batch-size 1024 --host 127.0.0.1 --port 8012 --sleep-idle-seconds 600
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
