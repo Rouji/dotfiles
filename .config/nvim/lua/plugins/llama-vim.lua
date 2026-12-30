@@ -11,6 +11,9 @@ return {
             keymap_fim_accept_full = '<C-y>',
             keymap_fim_accept_line = '<C-g>',
             keymap_fim_accept_word = '<C-j>',
+            -- defaults (500/1000) abort before a hint renders on slow GPU hardware
+            t_max_prompt_ms = 5000,
+            t_max_predict_ms = 8000,
         }
     end,
 }
